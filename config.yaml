@@ -1,0 +1,84 @@
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+
+proxies:
+  - name: 🇭🇰 香港3|@stairnode
+    type: trojan
+    server: 58.152.110.216
+    port: 443
+    password: 2274c52572e721086f8bd8f88984643c
+    sni: www.nintendogames.net
+    skip-cert-verify: false
+    udp: true
+
+  - name: 🇭🇰 香港4|@stairnode
+    type: trojan
+    server: 58.152.110.20
+    port: 443
+    password: BxceQaOe
+    sni: t.me/ripaojiedian
+    skip-cert-verify: true
+    udp: true
+
+  - name: 🇭🇰 香港5|@stairnode
+    type: trojan
+    server: 112.120.34.55
+    port: 443
+    password: BxceQaOe
+    sni: t.me/ripaojiedian
+    skip-cert-verify: true
+    udp: true
+
+  - name: 自建V2Ray-IP节点
+    type: vless
+    server: 137.175.107.250
+    port: 443
+    uuid: a4e0a2b4-c0be-f81c-f96b-e53ec66f13ac
+    network: ws
+    tls: true
+    ws-opts:
+      path: /ray
+      headers:
+        Host: 137.175.107.250
+    skip-cert-verify: true
+    udp: true
+
+proxy-groups:
+  - name: binance
+    type: select
+    proxies:
+      - 🇭🇰 香港3|@stairnode
+
+  - name: okx
+    type: select
+    proxies:
+      - 🇭🇰 香港4|@stairnode
+
+  - name: bybit
+    type: select
+    proxies:
+      - 🇭🇰 香港5|@stairnode
+
+  - name: gateio
+    type: select
+    proxies:
+      - 🇭🇰 香港4|@stairnode
+
+  - name: bitget
+    type: select
+    proxies:
+      - 自建V2Ray-IP节点   # 自建节点专门跑
+
+rules:
+  - DOMAIN-SUFFIX,binance.com,binance
+  - DOMAIN-SUFFIX,binancezh.com,binance
+  - DOMAIN-SUFFIX,okx.com,okx
+  - DOMAIN-SUFFIX,bybit.com,bybit
+  - DOMAIN-SUFFIX,bybitglobal.com,bybit
+  - DOMAIN-SUFFIX,gate.io,gateio
+  - DOMAIN-SUFFIX,bitget.com,bitget
+  - DOMAIN-SUFFIX,mexc.com,mexc
+  - MATCH,DIRECT
